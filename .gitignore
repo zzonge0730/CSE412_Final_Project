@@ -3,3 +3,7 @@ benchmarks/llvm17_opt/**/*.log
 benchmarks/llvm17_opt/**/*.time
 **/*.log
 **/*.time
+
+# Large binaries
+movec/bin/movec
+softboundcets-34/softboundcets-llvm-clang34/Release+Asserts/bin/clang
