@@ -1,0 +1,54 @@
+examples/2mm.c: In function 'kernel_2mm':
+examples/2mm.c:89:27: error: dereferenced pointer 'tmp[i][k+1]' (val = 0x73341faff800, size = 8) is out of the block [0x73341f2ff800, 0x73341faff800). [spatial error]
+=================================================================
+==20==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x73341faff800 at pc 0x56ab4e28d311 bp 0x7fff12f3de90 sp 0x7fff12f3de88
+READ of size 8 at 0x73341faff800 thread T0
+    #0 0x56ab4e28d310 in kernel_2mm MoveC-2mm.c
+    #1 0x56ab4e281c05 in _RV_main (/workspace/benchmarks/llvm17_asan/2mm/2mm_asan+0x125c05)
+    #2 0x56ab4e2849e6 in main (/workspace/benchmarks/llvm17_asan/2mm/2mm_asan+0x1289e6)
+    #3 0x7334369c3d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #4 0x7334369c3e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #5 0x56ab4e18a404 in _start (/workspace/benchmarks/llvm17_asan/2mm/2mm_asan+0x2e404)
+
+0x73341faff800 is located 0 bytes after 8388608-byte region [0x73341f2ff800,0x73341faff800)
+allocated by thread T0 here:
+    #0 0x56ab4e227a7e in malloc /home/runner/work/llvm-project/llvm-project/final/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:69:3
+    #1 0x56ab4e279478 in _RV_malloc (/workspace/benchmarks/llvm17_asan/2mm/2mm_asan+0x11d478)
+    #2 0x56ab4e2849e6 in main (/workspace/benchmarks/llvm17_asan/2mm/2mm_asan+0x1289e6)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow MoveC-2mm.c in kernel_2mm
+Shadow bytes around the buggy address:
+  0x73341faff580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73341faff600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73341faff680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73341faff700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x73341faff780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x73341faff800:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x73341faff880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x73341faff900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x73341faff980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x73341faffa00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x73341faffa80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==20==ABORTING
+real 35.96
+user 35.60
+sys 0.08

@@ -1,0 +1,15 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==32==ERROR: AddressSanitizer: SEGV on unknown address 0x02008c6a9bd1 (pc 0x5f8677a268cd bp 0x000000000007 sp 0x7fff1acaf220 T0)
+==32==The signal is caused by a READ memory access.
+    #0 0x5f8677a268cd in main (/workspace/benchmarks/llvm17_asan_opt/2mm/O3/2mm_asan_cat_O3+0x1098cd)
+    #1 0x7444e2906d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #2 0x7444e2906e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #3 0x5f867794a454 in _start (/workspace/benchmarks/llvm17_asan_opt/2mm/O3/2mm_asan_cat_O3+0x2d454)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/workspace/benchmarks/llvm17_asan_opt/2mm/O3/2mm_asan_cat_O3+0x1098cd) in main
+==32==ABORTING
+real 0.32
+user 0.00
+sys 0.00

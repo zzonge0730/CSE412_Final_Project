@@ -1,0 +1,15 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==116==ERROR: AddressSanitizer: SEGV on unknown address 0x0200877acb1e (pc 0x641381fe18d6 bp 0x000000000003 sp 0x7ffdded6c5b0 T0)
+==116==The signal is caused by a READ memory access.
+    #0 0x641381fe18d6 in main (/workspace/benchmarks/llvm17_asan_opt/gemver/O3/gemver_asan_cat_O3+0x1098d6)
+    #1 0x743747321d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #2 0x743747321e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 4f7b0c955c3d81d7cac1501a2498b69d1d82bfe7)
+    #3 0x641381f05454 in _start (/workspace/benchmarks/llvm17_asan_opt/gemver/O3/gemver_asan_cat_O3+0x2d454)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/workspace/benchmarks/llvm17_asan_opt/gemver/O3/gemver_asan_cat_O3+0x1098d6) in main
+==116==ABORTING
+real 0.29
+user 0.00
+sys 0.00
