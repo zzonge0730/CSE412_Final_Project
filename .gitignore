@@ -1,0 +1,5 @@
+# Large log and time files (over 50MB)
+benchmarks/llvm17_opt/**/*.log
+benchmarks/llvm17_opt/**/*.time
+**/*.log
+**/*.time
